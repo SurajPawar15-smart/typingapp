@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+            }
+            body {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              min-height: 100vh;
+              background-color: rgba(250, 235, 215, 0.486);
+            }
+            .container {
+              width: 700px;
+              max-width: 95%;
+              background-color: #fff;
+              padding: 20px;
+              border-radius: 12px;
+              box-shadow: 0pm 4px 16px rgba(5, 5, 5, 0.647);
+              text-align: center;
+            }
+            h1 {
+              color: brown;
+              margin-bottom: 12px;
+            }
+            #text-display {
+              font-size: 18px;
+              padding: 15px;
+              border-radius: 12px;
+              min-height: 80px;
+              margin-bottom: 15px;
+              margin-top: 15px;
+              border: 1px solid black;
+            }
+            #text-input {
+              width: 100%;
+              padding: 12px;
+              font-size: 17px;
+              border: 2px solid gray;
+      border-radius: 12px;
+            }
+            .stats{
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 15px;
+            }
+            .stat-box{
+                background-color: rgba(149, 146, 142, 0.486);
+                padding:10px;
+                border-radius: 8px;
+                width:30%
+            }
+            select,button{
+                padding:10px 20px;
+                border:none;
+                font-size:16px;
+                border-radius: 8px;  
+                cursor:pointer;   
+                outline:none ;        
+            }
+            #start-btn{
+                background-color: rgb(0, 17, 255);
+                color:#fff
+            }
+            #theme-btn{
+                background-color: rgba(26, 25, 25, 0.486);
+                color:#fff
+            }
+    </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Typing Speed Test</h1>
+            <label for id>Difficulty:-
+                <select name id>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </label>
+            <div id="text-display">Text</div>
+            <textarea
+                name
+                id="text-input"
+                rows="5"
+                placeholder="Start typing here..."></textarea>
+
+            <div class="stats">
+                <div class="stat-box">Time</div>
+                <div class="stat-box">WPS</div>
+                <div class="stat-box">Accuracy</div>
+            </div>
+
+            <button id="start-btn">Start Test</button>
+            <button id="theme-btn">Toggle Theme</button>
+        </div>
+    </body>
+</html>
