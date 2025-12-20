@@ -1,105 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
-        <style>
-            * {
-              margin: 0;
-              padding: 0;
-              box-sizing: border-box;
-            }
-            body {
-              display: flex;
-              justify-content: center;
-              align-items: center;
-              min-height: 100vh;
-              background-color: rgba(250, 235, 215, 0.486);
-            }
-            .container {
-              width: 700px;
-              max-width: 95%;
-              background-color: #fff;
-              padding: 20px;
-              border-radius: 12px;
-              box-shadow: 0pm 4px 16px rgba(5, 5, 5, 0.647);
-              text-align: center;
-            }
-            h1 {
-              color: brown;
-              margin-bottom: 12px;
-            }
-            #text-display {
-              font-size: 18px;
-              padding: 15px;
-              border-radius: 12px;
-              min-height: 80px;
-              margin-bottom: 15px;
-              margin-top: 15px;
-              border: 1px solid black;
-            }
-            #text-input {
-              width: 100%;
-              padding: 12px;
-              font-size: 17px;
-              border: 2px solid gray;
-      border-radius: 12px;
-            }
-            .stats{
-              display: flex;
-              justify-content: space-between;
-              margin-bottom: 15px;
-            }
-            .stat-box{
-                background-color: rgba(149, 146, 142, 0.486);
-                padding:10px;
-                border-radius: 8px;
-                width:30%
-            }
-            select,button{
-                padding:10px 20px;
-                border:none;
-                font-size:16px;
-                border-radius: 8px;  
-                cursor:pointer;   
-                outline:none ;        
-            }
-            #start-btn{
-                background-color: rgb(0, 17, 255);
-                color:#fff
-            }
-            #theme-btn{
-                background-color: rgba(26, 25, 25, 0.486);
-                color:#fff
-            }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Speed Test</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: rgba(250, 235, 215, 0.486);
+      }
+
+      .container {
+        width: 700px;
+        max-width: 95%;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 16px rgba(5, 5, 5, 0.3);
+        text-align: center;
+      }
+
+      h1 {
+        color: brown;
+        margin-bottom: 12px;
+      }
+
+      #text-display {
+        font-size: 18px;
+        padding: 15px;
+        border-radius: 12px;
+        min-height: 80px;
+        margin: 15px 0;
+        border: 1px solid black;
+        text-align: left;
+        font-family: monospace;
+      }
+
+      .cursor {
+        display: inline-block;
+        animation: blink 1s infinite;
+        color: black;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .correct {
+        color: green;
+      }
+
+      .incorrect {
+        color: red;
+      }
+
+      #text-input {
+        width: 100%;
+        padding: 12px;
+        font-size: 17px;
+        border: 2px solid gray;
+        border-radius: 12px;
+      }
+
+      .stats {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+
+      .stat-box {
+        background-color: rgba(149, 146, 142, 0.486);
+        padding: 10px;
+        border-radius: 8px;
+        width: 30%;
+      }
+
+      select,
+      button {
+        padding: 10px 20px;
+        border: none;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      #start-btn {
+        background-color: rgb(0, 17, 255);
+        color: #fff;
+      }
+
+      #theme-btn {
+        background-color: black;
+        color: #fff;
+        margin-left: 10px;
+      }
     </style>
-    </head>
-    <body>
-        <div class="container">
-            <h1>Typing Speed Test</h1>
-            <label for id>Difficulty:-
-                <select name id>
-                    <option value="easy">Easy</option>
-                    <option value="medium">Medium</option>
-                    <option value="hard">Hard</option>
-                </select>
-            </label>
-            <div id="text-display">Text</div>
-            <textarea
-                name
-                id="text-input"
-                rows="5"
-                placeholder="Start typing here..."></textarea>
+  </head>
 
-            <div class="stats">
-                <div class="stat-box">Time</div>
-                <div class="stat-box">WPS</div>
-                <div class="stat-box">Accuracy</div>
-            </div>
+  <body>
+    <div class="container">
+      <h1>Typing Speed Test</h1>
 
-            <button id="start-btn">Start Test</button>
-            <button id="theme-btn">Toggle Theme</button>
-        </div>
-    </body>
+      <label>
+        Difficulty:
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+
+      <div id="text-display">Test</div>
+
+      <textarea
+        id="text-input"
+        rows="5"
+        placeholder="Start typing here..."
+        disabled></textarea>
+
+      <div class="stats">
+        <div class="stat-box">Time : <span id="timer">30</span></div>
+        <div class="stat-box">WPS : <span id="wps">0</span></div>
+        <div class="stat-box">Accuracy : <span
+            id="accuracy">0%</span></div>
+      </div>
+
+      <button id="start-btn">Start Test</button>
+      <button id="theme-btn">Toggle Theme</button>
+    </div>
+
+    <script>
+      const texts = {
+        easy: ["Hello world", "Typing is fun", "Practice every day"],
+        medium: [
+          "JavaScript improves web interactivity",
+          "Consistency is the key to learning",
+          "Typing speed increases with practice",
+        ],
+        hard: [
+          "Asynchronous programming improves application performance significantly",
+          "Modern frameworks rely heavily on component based architecture",
+          "Writing clean and maintainable code is a valuable developer skill",
+        ],
+      };
+
+      const textDisplay = document.getElementById("text-display");
+      const textInput = document.getElementById("text-input");
+      const timerEl = document.getElementById("timer");
+      const wpsEl = document.getElementById("wps");
+      const accuracyEl = document.getElementById("accuracy");
+      const startBtn = document.getElementById("start-btn");
+      const difficultyEl = document.getElementById("difficulty");
+
+      let timer = 30;
+      let interval;
+      let currentText = "";
+      let correctCharacters = 0;
+
+      function typeAnimation(text) {
+        let index = 0;
+        textDisplay.innerHTML = "";
+
+        const typing = setInterval(() => {
+          if (index < text.length) {
+            textDisplay.innerHTML += text[index];
+            index++;
+          } else {
+            textDisplay.innerHTML += `<span class="cursor">|</span>`;
+            clearInterval(typing);
+          }
+        }, 40);
+      }
+
+      function startTest() {
+        timer = 30;
+        correctCharacters = 0;
+        timerEl.textContent = timer;
+        wpsEl.textContent = 0;
+        accuracyEl.textContent = "0%";
+
+        const diff = difficultyEl.value;
+        currentText =
+          texts[diff][Math.floor(Math.random() * texts[diff].length)];
+
+        typeAnimation(currentText);
+
+        textInput.value = "";
+        textInput.disabled = false;
+        textInput.focus();
+
+        clearInterval(interval);
+        interval = setInterval(() => {
+          timer--;
+          timerEl.textContent = timer;
+          if (timer === 0) endTest();
+        }, 1000);
+      }
+
+      function endTest() {
+        clearInterval(interval);
+        textInput.disabled = true;
+      }
+
+      textInput.addEventListener("input", () => {
+        const inputText = textInput.value;
+        let resultHTML = "";
+        correctCharacters = 0;
+
+        for (let i = 0; i < currentText.length; i++) {
+          if (i < inputText.length) {
+            if (inputText[i] === currentText[i]) {
+              correctCharacters++;
+              resultHTML += `<span class="correct">${currentText[i]}</span>`;
+            } else {
+              resultHTML += `<span class="incorrect">${currentText[i]}</span>`;
+            }
+          } else {
+            resultHTML += currentText[i];
+          }
+        }
+
+        textDisplay.innerHTML = resultHTML;
+
+        const words = inputText.trim().split(/\s+/).length;
+        const timeSpent = 30 - timer || 1;
+        wpsEl.textContent = (words / timeSpent).toFixed(2);
+        accuracyEl.textContent =
+          Math.round((correctCharacters / currentText.length) * 100) + "%";
+      });
+
+      startBtn.addEventListener("click", startTest);
+    </script>
+  </body>
 </html>
